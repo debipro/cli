@@ -76,6 +76,8 @@ func (a *App) rootCmd() (*cobra.Command, error) {
 		a.specCmd(),
 		a.eventsCmd(),
 		a.listenCmd(),
+		a.examplesCmd(),
+		a.skillsCmd(),
 		a.completionCmd(),
 	)
 	a.addGenericCommands(root)
