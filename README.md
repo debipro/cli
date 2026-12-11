@@ -11,6 +11,8 @@ With the CLI you can:
 - Use auto-generated resource commands (`debi customers list`,
   `debi payments create`, ...) built from Debi's OpenAPI specification.
 - Poll, replay, and forward webhook events while developing locally.
+- Start from Debi's reference integrations and give your AI coding agent
+  Debi's skills.
 
 ## Quick start
 
@@ -25,6 +27,20 @@ debi spec update                        # refresh commands when the API adds end
 If a resource command is missing, run `debi spec update` to fetch the latest
 OpenAPI document. Release binaries embed a snapshot; `make spec-update`
 refreshes that snapshot before tagging a release.
+
+### Build a payment landing
+
+```bash
+debi login                              # your sandbox key, sk_test_...
+debi skills install                     # teach your AI agent to build with Debi
+debi examples init my-landing --publishable-key pk_test_...
+```
+
+Then ask your agent for what you need, for example "una landing de donaciones
+mensuales con Debi". It starts from the closest
+[example](https://examples.debi.pro). Run the app and forward webhooks to it
+with `debi events tail --forward-to http://localhost:3000/api/webhooks`.
+Full guide: [Ejemplos y skills para agentes](https://debi.pro/docs/implementacion/cli/ejemplos-y-skills).
 
 ## Installation
 
@@ -207,6 +223,33 @@ need a public URL for the Debi dashboard.
 Note that `events replay` forwards to a local endpoint and never touches your
 registered webhook endpoints, whereas `events resend` asks the API to
 re-deliver to them for real.
+
+### Examples and agent skills
+
+[Debi's examples](https://github.com/debipro/examples) are one Next.js app with
+a working flow per folder (hosted checkout, one-time payment, subscription,
+customer portal), running at <https://examples.debi.pro>.
+
+```bash
+debi examples list                      # what each example does
+debi examples info subscription         # API calls, webhooks and keys it needs
+debi examples init mi-landing --publishable-key pk_test_...
+```
+
+`init` downloads the app and writes its `.env` with your sandbox secret key
+from `debi login`. It only writes `sk_test_`/`pk_test_` keys.
+
+[Debi's skills](https://github.com/debipro/skills) teach AI coding agents how
+to build with Debi from these examples:
+
+```bash
+debi skills install                     # .agents/skills and .claude/skills
+debi skills install --agent cursor      # .cursor/skills
+debi skills install --global            # in your home directory
+```
+
+Run it again to update. It replaces Debi's skills and leaves your other skills
+alone.
 
 ### Output
 

@@ -27,6 +27,9 @@ debi events retrieve
 debi events tail
 debi events trigger
 debi events verify
+debi examples info
+debi examples init
+debi examples list
 debi exports create
 debi exports list
 debi exports retrieve
@@ -85,6 +88,7 @@ debi refunds list
 debi refunds retrieve
 debi sessions create
 debi sessions retrieve
+debi skills install
 debi spec info
 debi spec update
 debi subscriptions cancel
