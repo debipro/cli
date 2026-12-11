@@ -75,7 +75,7 @@ jobs:
         run: |
           cd dist
           if ls debi_*_windows_x86_64.zip >/dev/null 2>&1; then
-            unzip -q debi_*_windows_x86_64.zip
+            7z x -y debi_*_windows_x86_64.zip > /dev/null
             ./debi.exe version
             ./debi.exe --help | grep -q customers
           else
