@@ -28,6 +28,20 @@ If a resource command is missing, run `debi spec update` to fetch the latest
 OpenAPI document. Release binaries embed a snapshot; `make spec-update`
 refreshes that snapshot before tagging a release.
 
+### Build a payment landing
+
+```bash
+debi login                              # your sandbox key, sk_test_...
+debi skills install                     # teach your AI agent to build with Debi
+debi examples init my-landing --publishable-key pk_test_...
+```
+
+Then ask your agent for what you need, for example "una landing de donaciones
+mensuales con Debi". It starts from the closest
+[example](https://examples.debi.pro). Run the app and forward webhooks to it
+with `debi events tail --forward-to http://localhost:3000/api/webhooks`.
+Full guide: [Ejemplos y skills para agentes](https://debi.pro/docs/implementacion/cli/ejemplos-y-skills).
+
 ## Installation
 
 ### Prebuilt binaries
