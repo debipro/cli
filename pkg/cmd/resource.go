@@ -135,6 +135,8 @@ func verbForCollection(method string, singleton bool) string {
 		return "list"
 	case "POST":
 		return "create"
+	case "PUT", "PATCH":
+		return "update"
 	default:
 		return strings.ToLower(method)
 	}
