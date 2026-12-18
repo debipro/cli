@@ -30,6 +30,7 @@ func TestAnalyzePath(t *testing.T) {
 		// Singleton collection paths read as "retrieve" rather than "list".
 		{"/v1/account", "GET", true, "account", "retrieve", 0},
 		{"/v1/account/payment_methods", "GET", true, "account payment_methods", "retrieve", 0},
+		{"/v1/account", "PUT", false, "account", "update", 0},
 		{"/v1/gateways", "GET", false, "gateways", "list", 0},
 	}
 

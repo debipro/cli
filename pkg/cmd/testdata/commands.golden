@@ -1,5 +1,6 @@
 debi account payment_methods retrieve
 debi account retrieve
+debi account update
 debi billing_portal configurations create
 debi billing_portal configurations list
 debi billing_portal configurations retrieve
