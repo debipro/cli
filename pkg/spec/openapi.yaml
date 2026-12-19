@@ -347,6 +347,7 @@ info:
     - `mandate.created`
     - `mandate.restored`
     - `mandate.revoked`
+    - `mandate.updated`
     - `payment.cancelled`
     - `payment.created`
     - `payment.retrying`
@@ -4528,6 +4529,7 @@ paths:
                             - mandate.created
                             - mandate.restored
                             - mandate.revoked
+                            - mandate.updated
                             - payment.approved
                             - payment.cancelled
                             - payment.created
@@ -4737,6 +4739,7 @@ paths:
                           - mandate.created
                           - mandate.restored
                           - mandate.revoked
+                          - mandate.updated
                           - payment.approved
                           - payment.cancelled
                           - payment.created
@@ -4924,6 +4927,7 @@ paths:
                                 - mandate.created
                                 - mandate.restored
                                 - mandate.revoked
+                                - mandate.updated
                                 - payment.approved
                                 - payment.cancelled
                                 - payment.created
@@ -4988,7 +4992,7 @@ paths:
                               type: boolean
                             enabled_events:
                               description: |
-                                One of: `checkout.session.async_payment_failed`, `checkout.session.async_payment_succeeded`, `checkout.session.completed`, `checkout.session.expired`, `customer.created`, `customer.disabled`, `customer.restored`, `customer.updated`, `gateway.created`, `gateway.disabled`, `gateway.enabled`, `gateway.updated`, `import.processed`, `mandate.created`, `mandate.restored`, `mandate.revoked`, `payment.cancelled`, `payment.created`, `payment.retrying`, `payment.updated`, `payment_method.automatically_updated`, `payment_method.created`, `payment_method.updated`, `refund.approved`, `refund.created`, `refund.failed`, `subscription.automatically_paused`, `subscription.cancelled`, `subscription.created`, `subscription.finished`, `subscription.paused`, `subscription.resumed`, `subscription.updated`, `user.updated_available_brands`.
+                                One of: `checkout.session.async_payment_failed`, `checkout.session.async_payment_succeeded`, `checkout.session.completed`, `checkout.session.expired`, `customer.created`, `customer.disabled`, `customer.restored`, `customer.updated`, `gateway.created`, `gateway.disabled`, `gateway.enabled`, `gateway.updated`, `import.processed`, `mandate.created`, `mandate.restored`, `mandate.revoked`, `mandate.updated`, `payment.cancelled`, `payment.created`, `payment.retrying`, `payment.updated`, `payment_method.automatically_updated`, `payment_method.created`, `payment_method.updated`, `refund.approved`, `refund.created`, `refund.failed`, `subscription.automatically_paused`, `subscription.cancelled`, `subscription.created`, `subscription.finished`, `subscription.paused`, `subscription.resumed`, `subscription.updated`, `user.updated_available_brands`.
                               type: array
                               items:
                                 type: string
@@ -12258,6 +12262,696 @@ paths:
                 title: Not Found
       tags:
         - Mandates
+    put:
+      operationId: MandatesUpdateMandate
+      summary: Update a mandate
+      description: |
+        Update a mandate. Only `metadata` can be updated; it replaces the current metadata. Send `null` to clear it. Revoked mandates can also be updated.
+      parameters:
+        - name: id
+          in: path
+          description: |
+            [Mandate ID](#tag/Mandates).
+          required: true
+          schema:
+            type: string
+          example: MA9aQOWen2kZe6qypB
+      requestBody:
+        required: true
+        content:
+          application/json:
+            encoding:
+              metadata:
+                explode: true
+                style: deepObject
+            example:
+              metadata:
+                contract: A-123
+            schema:
+              type: object
+              properties:
+                metadata:
+                  description: |
+                    Set of [key-value pairs](#section/Metadata) that you can attach
+                    to an object. This can be useful for storing additional
+                    information about the object in a structured format.
+                    All keys can be unset by posting `null` value to `metadata`.
+                  type:
+                    - object
+                    - 'null'
+                  example:
+                    some: metadata
+                  additionalProperties:
+                    maxLength: 500
+                    type:
+                      - string
+                      - 'null'
+                      - number
+                      - boolean
+                  properties: {}
+              additionalProperties: false
+              required:
+                - metadata
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                properties:
+                  data:
+                    description: This object represents a mandate of your organization.
+                    type: object
+                    properties:
+                      id:
+                        description: Unique identifier for the Mandate.
+                        type: string
+                        example: MAmQ6j9NWxblNv
+                        readOnly: true
+                      status:
+                        description: Status.
+                        type: string
+                        enum:
+                          - active
+                          - revoked
+                      uuid:
+                        description: UUID identifier for the object. [Legacy]
+                        type: string
+                        example: 43751655-7580-4bd7-8bad-3c54ed1c4abc
+                      object:
+                        type: string
+                        enum:
+                          - mandate
+                      livemode:
+                        description: Has the value `true` if the object exists in live mode or the value `false` if the object exists in test mode.
+                        type: boolean
+                        example: true
+                      customer:
+                        description: This object represents a customer of your organization.
+                        type: object
+                        additionalProperties: false
+                        properties:
+                          id:
+                            description: Unique identifier for the Customer.
+                            type: string
+                            example: CSljikas98
+                            readOnly: true
+                          name:
+                            description: The customer's full name or business name.
+                            type:
+                              - 'null'
+                              - string
+                            example: Jorgelina Castro
+                          email:
+                            description: The customer's email address.
+                            type:
+                              - 'null'
+                              - string
+                            example: mail@example.com
+                          object:
+                            type: string
+                            enum:
+                              - customer
+                          livemode:
+                            description: Has the value `true` if the object exists in live mode or the value `false` if the object exists in test mode.
+                            type: boolean
+                            example: true
+                          metadata:
+                            description: |
+                              Set of [key-value pairs](#section/Metadata) that you can attach
+                              to an object. This can be useful for storing additional
+                              information about the object in a structured format.
+                              All keys can be unset by posting `null` value to `metadata`.
+                            type:
+                              - object
+                              - 'null'
+                            example:
+                              some: metadata
+                            additionalProperties:
+                              maxLength: 500
+                              type:
+                                - string
+                                - 'null'
+                                - number
+                                - boolean
+                            properties: {}
+                          mobile_number:
+                            description: The customer's mobile phone number.
+                            type:
+                              - 'null'
+                              - string
+                            example: '+5491123456789'
+                          default_payment_method_id:
+                            description: The ID of the default payment method to attach to this customer upon creation.
+                            type:
+                              - 'null'
+                              - string
+                            example: PMVdYaYwkqOw
+                          gateway_identifier:
+                            description: The customer's reference for bank account statements.
+                            type:
+                              - 'null'
+                              - string
+                            example: '383473'
+                          identification_number:
+                            description: Customer's Document ID number.
+                            type:
+                              - 'null'
+                              - string
+                            example: 15.555.324
+                          identification_type:
+                            description: Customer's Document type.
+                            type:
+                              - 'null'
+                              - string
+                            example: DNI
+                          created_at:
+                            description: 'Time at which the object was created. Formatting follows [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339#section-5.8). Example: `2015-10-21T08:29:31-03:00`.'
+                            type: string
+                            format: date-time
+                            example: 2022-02-11T23:19:22-03:00
+                          updated_at:
+                            description: 'Time at which the object was last updated. Formatting follows [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339#section-5.8). Example: `2015-10-21T08:29:31-03:00`.'
+                            type: string
+                            format: date-time
+                            example: 2022-02-11T23:19:22-03:00
+                          deleted_at:
+                            description: 'Time at which the object was deleted. Formatting follows [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339#section-5.8). Example: `2015-10-21T08:29:31-03:00`.'
+                            type:
+                              - 'null'
+                              - string
+                            format: date-time
+                            example: 2022-02-11T23:19:22-03:00
+                        required:
+                          - id
+                          - object
+                          - livemode
+                          - created_at
+                          - updated_at
+                        title: Customer
+                      payment_method:
+                        description: This object represents a payment method of your account.
+                        type: object
+                        properties:
+                          id:
+                            description: 'Unique identifier for the object. Case-sensitive and opaque: store it exactly as returned (use a case-sensitive column and collation such as `utf8mb4_bin`) and never normalize its case.'
+                            type: string
+                            example: PMyma6Ql8Wo9
+                            readOnly: true
+                          object:
+                            type: string
+                            enum:
+                              - payment_method
+                          type:
+                            description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, or `virtualpos`.'
+                            type: string
+                            example: card
+                            enum:
+                              - card
+                              - sepa_debit
+                              - cbu
+                              - cvu
+                              - transfer
+                              - mercadopago
+                              - virtualpos
+                          card:
+                            description: This object represents a credit card of your account.
+                            type: object
+                            additionalProperties: false
+                            properties:
+                              country:
+                                description: Card's [ISO_3166-1_alpha-2 country code](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2).
+                                type: string
+                                example: AR
+                              expiration_month:
+                                description: Expiration month.
+                                type:
+                                  - 'null'
+                                  - number
+                                example: 11
+                              expiration_year:
+                                description: Expiration year.
+                                type:
+                                  - 'null'
+                                  - number
+                                example: 2030
+                              fingerprint:
+                                description: Unique fingerprint for this credit card number of your account.
+                                type: string
+                                example: 8712yh2uihiu1123sxas
+                              funding:
+                                description: Type of funding of the Credit Card.
+                                type: string
+                                example: credit
+                                enum:
+                                  - credit
+                                  - debit
+                                  - prepaid
+                                  - unknown
+                              issuer:
+                                description: Card's issuer.
+                                type:
+                                  - 'null'
+                                  - string
+                                example: argencard
+                              last_four_digits:
+                                description: Credit's card last four digits.
+                                type: string
+                                example: '9876'
+                              name:
+                                description: Card's name.
+                                type: string
+                                example: Visa
+                              network:
+                                description: Card's network.
+                                type: string
+                                example: visa
+                                enum:
+                                  - amex
+                                  - diners
+                                  - discover
+                                  - favacard
+                                  - jcb
+                                  - mastercard
+                                  - naranja
+                                  - unknown
+                                  - visa
+                              providers:
+                                description: 'Available providers on your account that can be used to process this payment method. For example: mercadopago, payway, etc.'
+                                type: object
+                                properties:
+                                  available:
+                                    description: Available gateways for this card.
+                                    type: array
+                                    items:
+                                      type: string
+                                    example:
+                                      - fiserv-argentina
+                                  preferred:
+                                    description: Preferred gateway for this card.
+                                    type:
+                                      - 'null'
+                                      - string
+                                    example: fiserv-argentina
+                            title: Credit Card
+                          sepa_debit:
+                            description: This object represents a SEPA Debit used to debit bank accounts within the Single Euro Payments Area (SEPA) region.
+                            type: object
+                            properties:
+                              bank:
+                                description: Bank.
+                                type: string
+                              country:
+                                description: Bank account country.
+                                type: string
+                                enum:
+                                  - NL
+                                  - ES
+                              fingerprint:
+                                description: Unique fingerprint for this bank account number of your account.
+                                type: string
+                                example: 8712yh2uihiu1123sxas
+                              identification:
+                                description: Enhanced bank account identification.
+                                type: object
+                              last_four_digits:
+                                description: Bank account last four digits.
+                                type: string
+                                example: '9876'
+                              providers:
+                                type: object
+                                properties:
+                                  available:
+                                    description: Available gateways for this account.
+                                    type: array
+                                    items:
+                                      type: string
+                                    example:
+                                      - santander-es
+                                  preferred:
+                                    description: Preferred gateway for this account.
+                                    type:
+                                      - 'null'
+                                      - string
+                                    example: santander-es
+                            title: CBU
+                          cbu:
+                            description: This object represents a CBU bank account of your account.
+                            type: object
+                            properties:
+                              bank:
+                                description: Bank.
+                                type: string
+                              country:
+                                description: Bank account country.
+                                type: string
+                                enum:
+                                  - AR
+                              cuit:
+                                description: Tax identification number (`CUIT`/`CUIL`) of the bank account holder. Present when it was sent on creation, or when Debi derived it from a sole owner returned by bank-account identification. A creation with the `public key` only returns it when the request sent it.
+                                type: string
+                                example: '20312528046'
+                              fingerprint:
+                                description: Unique fingerprint for this bank account number of your account.
+                                type: string
+                                example: 8712yh2uihiu1123sxas
+                              identification:
+                                description: Enhanced bank account identification. Contains the owners or co-owners of the account. Available upon request, contact Support.
+                                type: object
+                              last_four_digits:
+                                description: Bank account last four digits.
+                                type: string
+                                example: '9876'
+                              providers:
+                                description: 'Available providers on your account that can be used to process this payment method. For example: cbu-galicia, cbu-patagonia, cbu-bind, etc.'
+                                type: object
+                                properties:
+                                  available:
+                                    description: Available gateways for this account.
+                                    type: array
+                                    items:
+                                      type: string
+                                    example:
+                                      - cbu-galicia
+                                  preferred:
+                                    description: Preferred gateway for this account.
+                                    type:
+                                      - 'null'
+                                      - string
+                                    example: cbu-galicia
+                            title: CBU
+                          cvu:
+                            description: CVU (Clave Virtual Uniforme) payment method details
+                            type: object
+                            properties:
+                              account_number:
+                                description: The CVU account number
+                                type: string
+                                example: '0001371211179340101691'
+                              last_four_digits:
+                                description: Last four digits of the CVU account number
+                                type: string
+                                example: '1691'
+                              providers:
+                                description: Available and preferred payment providers for this CVU
+                                type: object
+                                properties:
+                                  available:
+                                    description: List of available providers
+                                    type: array
+                                    items:
+                                      type: string
+                                    example:
+                                      - bind-transfers
+                                  preferred:
+                                    description: Preferred provider for processing
+                                    type:
+                                      - 'null'
+                                      - string
+                                    example: bind-transfers
+                              fingerprint:
+                                description: Unique identifier for this CVU account
+                                type: string
+                                example: R1YRXJAn7SVSH8Jb
+                          transfer:
+                            description: Bank transfer payment method details
+                            type: object
+                            properties:
+                              sender_id:
+                                description: ID of the sender for the transfer
+                                type:
+                                  - 'null'
+                                  - string
+                                example: null
+                              sender_name:
+                                description: Name of the sender for the transfer
+                                type:
+                                  - 'null'
+                                  - string
+                                example: null
+                              providers:
+                                description: Available and preferred payment providers for this transfer method
+                                type: object
+                                properties:
+                                  available:
+                                    description: List of available providers
+                                    type: array
+                                    items:
+                                      type: string
+                                    example: []
+                                  preferred:
+                                    description: Preferred provider for processing
+                                    type:
+                                      - 'null'
+                                      - string
+                                    example: null
+                          mercadopago:
+                            description: Nested payload for `type=mercadopago` payment methods.
+                            type: object
+                            additionalProperties: false
+                            properties:
+                              providers:
+                                type: object
+                                additionalProperties: false
+                                properties:
+                                  available:
+                                    type: array
+                                    items:
+                                      type: string
+                                  preferred:
+                                    type:
+                                      - 'null'
+                                      - string
+                            title: Mercado Pago / Virtual POS token
+                          virtualpos:
+                            description: |-
+                              Details of a payment method enrolled through VirtualPos (Chile). The enrolled
+                              card token is bound to a specific VirtualPos gateway on your account.
+                            type: object
+                            properties:
+                              gateway_id:
+                                description: |-
+                                  Public ID of the VirtualPos gateway this payment method is bound to
+                                  (Hashids with `GW` prefix). Payments using this method are routed only to
+                                  that gateway.
+                                type:
+                                  - 'null'
+                                  - string
+                                example: GWM8DK6k59oG
+                              token:
+                                description: |-
+                                  Enrolled VirtualPos token. Debi adds `subscription_id`, `customer`, and
+                                  `gateway_id`; `payment_method` is a pass-through of the provider's card
+                                  object. Provider internals are not exposed in top-level `metadata`.
+                                type: object
+                                properties:
+                                  gateway_id:
+                                    description: |-
+                                      Same as `virtualpos.gateway_id`. Repeated inside the token for
+                                      convenience when reading the enrolled payload.
+                                    type:
+                                      - 'null'
+                                      - string
+                                    example: GWM8DK6k59oG
+                                  subscription_id:
+                                    description: |-
+                                      VirtualPos subscription / enrollment identifier for the card on file
+                                      (`suscription_id` in the provider's own spelling).
+                                    type:
+                                      - 'null'
+                                      - string
+                                    example: 0ec2c19780
+                                  customer:
+                                    description: VirtualPos customer identifier associated with the enrollment.
+                                    type:
+                                      - 'null'
+                                      - string
+                                    example: '208084305'
+                                  payment_method:
+                                    description: |-
+                                      Verbatim copy of the VirtualPos `payment_method` object from enrollment.
+                                      Common fields include `brand`, `last4CardDigit`, `bin`, `issuer`,
+                                      `issuer_name`, `expiration_date`, and `card_on_file`, but Debi does not
+                                      require or normalize them — unknown keys are preserved.
+                                    type: object
+                                    example:
+                                      brand: VISA
+                                      last4CardDigit: '6623'
+                                      bin: '405188'
+                                      issuer: Banco de Chile
+                                      expiration_date: 12/27
+                                      card_on_file: F
+                                    additionalProperties: true
+                                    properties:
+                                      brand:
+                                        description: Card brand as sent by VirtualPos (for example `VISA`).
+                                        type: string
+                                        example: VISA
+                                      last4CardDigit:
+                                        description: Last four digits of the enrolled card.
+                                        type: string
+                                        example: '6623'
+                                      bin:
+                                        description: Bank Identification Number (BIN), when provided.
+                                        type: string
+                                        example: '405188'
+                                      issuer:
+                                        description: Issuing bank or financial institution, when provided.
+                                        type: string
+                                        example: Banco de Chile
+                                      issuer_name:
+                                        description: Alternate issuer label from VirtualPos, when distinct from `issuer`.
+                                        type: string
+                                        example: Extranjero
+                                      expiration_date:
+                                        description: |-
+                                          Card expiration as sent by VirtualPos (often `MM/YY`, but other
+                                          provider formats are accepted as-is).
+                                        type: string
+                                        example: 12/27
+                                      card_on_file:
+                                        description: VirtualPos card-on-file flag. `T` = on file, `F` = not on file.
+                                        type: string
+                                        example: F
+                              providers:
+                                description: |-
+                                  Available providers on your account that can process this payment method.
+                                  For VirtualPos-bound methods this is typically only `virtualpos`.
+                                type: object
+                                properties:
+                                  available:
+                                    description: Available gateways/providers for this payment method.
+                                    type: array
+                                    items:
+                                      type: string
+                                    example:
+                                      - virtualpos
+                                  preferred:
+                                    description: Preferred provider for this payment method.
+                                    type:
+                                      - 'null'
+                                      - string
+                                    example: virtualpos
+                            title: VirtualPos
+                          livemode:
+                            description: Has the value `true` if the object exists in live mode or the value `false` if the object exists in test mode.
+                            type: boolean
+                            example: true
+                          metadata:
+                            description: |
+                              Set of [key-value pairs](#section/Metadata) that you can attach
+                              to an object. This can be useful for storing additional
+                              information about the object in a structured format.
+                              All keys can be unset by posting `null` value to `metadata`.
+                            type:
+                              - object
+                              - 'null'
+                            example:
+                              some: metadata
+                            additionalProperties:
+                              maxLength: 500
+                              type:
+                                - string
+                                - 'null'
+                                - number
+                                - boolean
+                            properties: {}
+                          customer_id:
+                            description: The ID of the customer this payment method belongs to, if any
+                            type:
+                              - 'null'
+                              - string
+                            example: CSbJrDMEDaW9
+                          created_at:
+                            description: 'Time at which the object was created. Formatting follows [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339#section-5.8). Example: `2015-10-21T08:29:31-03:00`.'
+                            type: string
+                            format: date-time
+                            example: 2022-02-11T23:19:22-03:00
+                          updated_at:
+                            description: 'Time at which the object was last updated. Formatting follows [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339#section-5.8). Example: `2015-10-21T08:29:31-03:00`.'
+                            type: string
+                            format: date-time
+                            example: 2022-02-11T23:19:22-03:00
+                        title: Payment Method
+                      link_id:
+                        description: Identifier of the [Link](#tag/Links) whose checkout created this mandate. `null` for mandates created directly via the API or the dashboard.
+                        type:
+                          - 'null'
+                          - string
+                        example: LKLj0JV8xzdMoRk549
+                      metadata:
+                        description: |
+                          Set of [key-value pairs](#section/Metadata) that you can attach
+                          to an object. This can be useful for storing additional
+                          information about the object in a structured format.
+                          All keys can be unset by posting `null` value to `metadata`.
+                        type:
+                          - object
+                          - 'null'
+                        example:
+                          some: metadata
+                        additionalProperties:
+                          maxLength: 500
+                          type:
+                            - string
+                            - 'null'
+                            - number
+                            - boolean
+                        properties: {}
+                      created_at:
+                        description: 'Time at which the object was created. Formatting follows [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339#section-5.8). Example: `2015-10-21T08:29:31-03:00`.'
+                        type: string
+                        format: date-time
+                        example: 2022-02-11T23:19:22-03:00
+                      updated_at:
+                        description: 'Time at which the object was last updated. Formatting follows [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339#section-5.8). Example: `2015-10-21T08:29:31-03:00`.'
+                        type: string
+                        format: date-time
+                        example: 2022-02-11T23:19:22-03:00
+                      deleted_at:
+                        description: 'Time at which the object was deleted. Formatting follows [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339#section-5.8). Example: `2015-10-21T08:29:31-03:00`.'
+                        type:
+                          - 'null'
+                          - string
+                        format: date-time
+                        example: 2022-02-11T23:19:22-03:00
+                    title: Mandate
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                description: Unauthorized response
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Unauthorized
+                title: Unauthorized
+        '404':
+          description: Resource not found
+          content:
+            application/json:
+              schema:
+                description: Not Found response
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Record not found
+                title: Not Found
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/json:
+              example:
+                errors:
+                  metadata:
+                    - El campo debe ser un array.
+                message: Could not update mandate.
+      tags:
+        - Mandates
+      x-codegen-request-body-name: body
   /v1/mandates/{id}/actions/revoke:
     post:
       operationId: MandatesRevokeMandate
@@ -16246,7 +16940,7 @@ paths:
                             - string
                           example: SS167GrPwXyd90qQoK
                         link_id:
-                          description: "Identifier of the [Link](#tag/Links) this payment came from: the link whose checkout created it, or, for subscription charges, the link of the subscription (same value as the subscription's `link_id`). `null` for payments created directly via the API or the dashboard. For the first charge of a subscription created through a link, the `payment.created` event may carry `null`; retrieving the payment returns the value."
+                          description: "Identifier of the [Link](#tag/Links) this payment came from: the link whose checkout created it, or, for subscription charges, the link of the subscription (same value as the subscription's `link_id`). `null` for payments created directly via the API or the dashboard."
                           type:
                             - 'null'
                             - string
@@ -17284,7 +17978,7 @@ paths:
                           - string
                         example: SS167GrPwXyd90qQoK
                       link_id:
-                        description: "Identifier of the [Link](#tag/Links) this payment came from: the link whose checkout created it, or, for subscription charges, the link of the subscription (same value as the subscription's `link_id`). `null` for payments created directly via the API or the dashboard. For the first charge of a subscription created through a link, the `payment.created` event may carry `null`; retrieving the payment returns the value."
+                        description: "Identifier of the [Link](#tag/Links) this payment came from: the link whose checkout created it, or, for subscription charges, the link of the subscription (same value as the subscription's `link_id`). `null` for payments created directly via the API or the dashboard."
                         type:
                           - 'null'
                           - string
@@ -18182,7 +18876,7 @@ paths:
                           - string
                         example: SS167GrPwXyd90qQoK
                       link_id:
-                        description: "Identifier of the [Link](#tag/Links) this payment came from: the link whose checkout created it, or, for subscription charges, the link of the subscription (same value as the subscription's `link_id`). `null` for payments created directly via the API or the dashboard. For the first charge of a subscription created through a link, the `payment.created` event may carry `null`; retrieving the payment returns the value."
+                        description: "Identifier of the [Link](#tag/Links) this payment came from: the link whose checkout created it, or, for subscription charges, the link of the subscription (same value as the subscription's `link_id`). `null` for payments created directly via the API or the dashboard."
                         type:
                           - 'null'
                           - string
@@ -19142,7 +19836,7 @@ paths:
                           - string
                         example: SS167GrPwXyd90qQoK
                       link_id:
-                        description: "Identifier of the [Link](#tag/Links) this payment came from: the link whose checkout created it, or, for subscription charges, the link of the subscription (same value as the subscription's `link_id`). `null` for payments created directly via the API or the dashboard. For the first charge of a subscription created through a link, the `payment.created` event may carry `null`; retrieving the payment returns the value."
+                        description: "Identifier of the [Link](#tag/Links) this payment came from: the link whose checkout created it, or, for subscription charges, the link of the subscription (same value as the subscription's `link_id`). `null` for payments created directly via the API or the dashboard."
                         type:
                           - 'null'
                           - string
@@ -20498,7 +21192,7 @@ paths:
                             - string
                           example: SS167GrPwXyd90qQoK
                         link_id:
-                          description: "Identifier of the [Link](#tag/Links) this payment came from: the link whose checkout created it, or, for subscription charges, the link of the subscription (same value as the subscription's `link_id`). `null` for payments created directly via the API or the dashboard. For the first charge of a subscription created through a link, the `payment.created` event may carry `null`; retrieving the payment returns the value."
+                          description: "Identifier of the [Link](#tag/Links) this payment came from: the link whose checkout created it, or, for subscription charges, the link of the subscription (same value as the subscription's `link_id`). `null` for payments created directly via the API or the dashboard."
                           type:
                             - 'null'
                             - string
@@ -27284,7 +27978,7 @@ paths:
                           type: boolean
                         enabled_events:
                           description: |
-                            One of: `checkout.session.async_payment_failed`, `checkout.session.async_payment_succeeded`, `checkout.session.completed`, `checkout.session.expired`, `customer.created`, `customer.disabled`, `customer.restored`, `customer.updated`, `gateway.created`, `gateway.disabled`, `gateway.enabled`, `gateway.updated`, `import.processed`, `mandate.created`, `mandate.restored`, `mandate.revoked`, `payment.cancelled`, `payment.created`, `payment.retrying`, `payment.updated`, `payment_method.automatically_updated`, `payment_method.created`, `payment_method.updated`, `refund.approved`, `refund.created`, `refund.failed`, `subscription.automatically_paused`, `subscription.cancelled`, `subscription.created`, `subscription.finished`, `subscription.paused`, `subscription.resumed`, `subscription.updated`, `user.updated_available_brands`.
+                            One of: `checkout.session.async_payment_failed`, `checkout.session.async_payment_succeeded`, `checkout.session.completed`, `checkout.session.expired`, `customer.created`, `customer.disabled`, `customer.restored`, `customer.updated`, `gateway.created`, `gateway.disabled`, `gateway.enabled`, `gateway.updated`, `import.processed`, `mandate.created`, `mandate.restored`, `mandate.revoked`, `mandate.updated`, `payment.cancelled`, `payment.created`, `payment.retrying`, `payment.updated`, `payment_method.automatically_updated`, `payment_method.created`, `payment_method.updated`, `refund.approved`, `refund.created`, `refund.failed`, `subscription.automatically_paused`, `subscription.cancelled`, `subscription.created`, `subscription.finished`, `subscription.paused`, `subscription.resumed`, `subscription.updated`, `user.updated_available_brands`.
                           type: array
                           items:
                             type: string
@@ -27443,6 +28137,7 @@ paths:
                       - mandate.created
                       - mandate.restored
                       - mandate.revoked
+                      - mandate.updated
                       - payment.cancelled
                       - payment.created
                       - payment.retrying
@@ -27534,7 +28229,7 @@ paths:
                         type: boolean
                       enabled_events:
                         description: |
-                          One of: `checkout.session.async_payment_failed`, `checkout.session.async_payment_succeeded`, `checkout.session.completed`, `checkout.session.expired`, `customer.created`, `customer.disabled`, `customer.restored`, `customer.updated`, `gateway.created`, `gateway.disabled`, `gateway.enabled`, `gateway.updated`, `import.processed`, `mandate.created`, `mandate.restored`, `mandate.revoked`, `payment.cancelled`, `payment.created`, `payment.retrying`, `payment.updated`, `payment_method.automatically_updated`, `payment_method.created`, `payment_method.updated`, `refund.approved`, `refund.created`, `refund.failed`, `subscription.automatically_paused`, `subscription.cancelled`, `subscription.created`, `subscription.finished`, `subscription.paused`, `subscription.resumed`, `subscription.updated`, `user.updated_available_brands`.
+                          One of: `checkout.session.async_payment_failed`, `checkout.session.async_payment_succeeded`, `checkout.session.completed`, `checkout.session.expired`, `customer.created`, `customer.disabled`, `customer.restored`, `customer.updated`, `gateway.created`, `gateway.disabled`, `gateway.enabled`, `gateway.updated`, `import.processed`, `mandate.created`, `mandate.restored`, `mandate.revoked`, `mandate.updated`, `payment.cancelled`, `payment.created`, `payment.retrying`, `payment.updated`, `payment_method.automatically_updated`, `payment_method.created`, `payment_method.updated`, `refund.approved`, `refund.created`, `refund.failed`, `subscription.automatically_paused`, `subscription.cancelled`, `subscription.created`, `subscription.finished`, `subscription.paused`, `subscription.resumed`, `subscription.updated`, `user.updated_available_brands`.
                         type: array
                         items:
                           type: string
@@ -27656,7 +28351,7 @@ paths:
                         type: boolean
                       enabled_events:
                         description: |
-                          One of: `checkout.session.async_payment_failed`, `checkout.session.async_payment_succeeded`, `checkout.session.completed`, `checkout.session.expired`, `customer.created`, `customer.disabled`, `customer.restored`, `customer.updated`, `gateway.created`, `gateway.disabled`, `gateway.enabled`, `gateway.updated`, `import.processed`, `mandate.created`, `mandate.restored`, `mandate.revoked`, `payment.cancelled`, `payment.created`, `payment.retrying`, `payment.updated`, `payment_method.automatically_updated`, `payment_method.created`, `payment_method.updated`, `refund.approved`, `refund.created`, `refund.failed`, `subscription.automatically_paused`, `subscription.cancelled`, `subscription.created`, `subscription.finished`, `subscription.paused`, `subscription.resumed`, `subscription.updated`, `user.updated_available_brands`.
+                          One of: `checkout.session.async_payment_failed`, `checkout.session.async_payment_succeeded`, `checkout.session.completed`, `checkout.session.expired`, `customer.created`, `customer.disabled`, `customer.restored`, `customer.updated`, `gateway.created`, `gateway.disabled`, `gateway.enabled`, `gateway.updated`, `import.processed`, `mandate.created`, `mandate.restored`, `mandate.revoked`, `mandate.updated`, `payment.cancelled`, `payment.created`, `payment.retrying`, `payment.updated`, `payment_method.automatically_updated`, `payment_method.created`, `payment_method.updated`, `refund.approved`, `refund.created`, `refund.failed`, `subscription.automatically_paused`, `subscription.cancelled`, `subscription.created`, `subscription.finished`, `subscription.paused`, `subscription.resumed`, `subscription.updated`, `user.updated_available_brands`.
                         type: array
                         items:
                           type: string
@@ -27784,7 +28479,7 @@ paths:
                         type: boolean
                       enabled_events:
                         description: |
-                          One of: `checkout.session.async_payment_failed`, `checkout.session.async_payment_succeeded`, `checkout.session.completed`, `checkout.session.expired`, `customer.created`, `customer.disabled`, `customer.restored`, `customer.updated`, `gateway.created`, `gateway.disabled`, `gateway.enabled`, `gateway.updated`, `import.processed`, `mandate.created`, `mandate.restored`, `mandate.revoked`, `payment.cancelled`, `payment.created`, `payment.retrying`, `payment.updated`, `payment_method.automatically_updated`, `payment_method.created`, `payment_method.updated`, `refund.approved`, `refund.created`, `refund.failed`, `subscription.automatically_paused`, `subscription.cancelled`, `subscription.created`, `subscription.finished`, `subscription.paused`, `subscription.resumed`, `subscription.updated`, `user.updated_available_brands`.
+                          One of: `checkout.session.async_payment_failed`, `checkout.session.async_payment_succeeded`, `checkout.session.completed`, `checkout.session.expired`, `customer.created`, `customer.disabled`, `customer.restored`, `customer.updated`, `gateway.created`, `gateway.disabled`, `gateway.enabled`, `gateway.updated`, `import.processed`, `mandate.created`, `mandate.restored`, `mandate.revoked`, `mandate.updated`, `payment.cancelled`, `payment.created`, `payment.retrying`, `payment.updated`, `payment_method.automatically_updated`, `payment_method.created`, `payment_method.updated`, `refund.approved`, `refund.created`, `refund.failed`, `subscription.automatically_paused`, `subscription.cancelled`, `subscription.created`, `subscription.finished`, `subscription.paused`, `subscription.resumed`, `subscription.updated`, `user.updated_available_brands`.
                         type: array
                         items:
                           type: string
@@ -28058,6 +28753,7 @@ paths:
                                 - mandate.created
                                 - mandate.restored
                                 - mandate.revoked
+                                - mandate.updated
                                 - payment.approved
                                 - payment.cancelled
                                 - payment.created
@@ -28122,7 +28818,7 @@ paths:
                               type: boolean
                             enabled_events:
                               description: |
-                                One of: `checkout.session.async_payment_failed`, `checkout.session.async_payment_succeeded`, `checkout.session.completed`, `checkout.session.expired`, `customer.created`, `customer.disabled`, `customer.restored`, `customer.updated`, `gateway.created`, `gateway.disabled`, `gateway.enabled`, `gateway.updated`, `import.processed`, `mandate.created`, `mandate.restored`, `mandate.revoked`, `payment.cancelled`, `payment.created`, `payment.retrying`, `payment.updated`, `payment_method.automatically_updated`, `payment_method.created`, `payment_method.updated`, `refund.approved`, `refund.created`, `refund.failed`, `subscription.automatically_paused`, `subscription.cancelled`, `subscription.created`, `subscription.finished`, `subscription.paused`, `subscription.resumed`, `subscription.updated`, `user.updated_available_brands`.
+                                One of: `checkout.session.async_payment_failed`, `checkout.session.async_payment_succeeded`, `checkout.session.completed`, `checkout.session.expired`, `customer.created`, `customer.disabled`, `customer.restored`, `customer.updated`, `gateway.created`, `gateway.disabled`, `gateway.enabled`, `gateway.updated`, `import.processed`, `mandate.created`, `mandate.restored`, `mandate.revoked`, `mandate.updated`, `payment.cancelled`, `payment.created`, `payment.retrying`, `payment.updated`, `payment_method.automatically_updated`, `payment_method.created`, `payment_method.updated`, `refund.approved`, `refund.created`, `refund.failed`, `subscription.automatically_paused`, `subscription.cancelled`, `subscription.created`, `subscription.finished`, `subscription.paused`, `subscription.resumed`, `subscription.updated`, `user.updated_available_brands`.
                               type: array
                               items:
                                 type: string
@@ -28439,6 +29135,7 @@ paths:
                               - mandate.created
                               - mandate.restored
                               - mandate.revoked
+                              - mandate.updated
                               - payment.approved
                               - payment.cancelled
                               - payment.created
@@ -28503,7 +29200,7 @@ paths:
                             type: boolean
                           enabled_events:
                             description: |
-                              One of: `checkout.session.async_payment_failed`, `checkout.session.async_payment_succeeded`, `checkout.session.completed`, `checkout.session.expired`, `customer.created`, `customer.disabled`, `customer.restored`, `customer.updated`, `gateway.created`, `gateway.disabled`, `gateway.enabled`, `gateway.updated`, `import.processed`, `mandate.created`, `mandate.restored`, `mandate.revoked`, `payment.cancelled`, `payment.created`, `payment.retrying`, `payment.updated`, `payment_method.automatically_updated`, `payment_method.created`, `payment_method.updated`, `refund.approved`, `refund.created`, `refund.failed`, `subscription.automatically_paused`, `subscription.cancelled`, `subscription.created`, `subscription.finished`, `subscription.paused`, `subscription.resumed`, `subscription.updated`, `user.updated_available_brands`.
+                              One of: `checkout.session.async_payment_failed`, `checkout.session.async_payment_succeeded`, `checkout.session.completed`, `checkout.session.expired`, `customer.created`, `customer.disabled`, `customer.restored`, `customer.updated`, `gateway.created`, `gateway.disabled`, `gateway.enabled`, `gateway.updated`, `import.processed`, `mandate.created`, `mandate.restored`, `mandate.revoked`, `mandate.updated`, `payment.cancelled`, `payment.created`, `payment.retrying`, `payment.updated`, `payment_method.automatically_updated`, `payment_method.created`, `payment_method.updated`, `refund.approved`, `refund.created`, `refund.failed`, `subscription.automatically_paused`, `subscription.cancelled`, `subscription.created`, `subscription.finished`, `subscription.paused`, `subscription.resumed`, `subscription.updated`, `user.updated_available_brands`.
                             type: array
                             items:
                               type: string
@@ -30400,6 +31097,7 @@ components:
             - mandate.created
             - mandate.restored
             - mandate.revoked
+            - mandate.updated
             - payment.approved
             - payment.cancelled
             - payment.created
@@ -30453,7 +31151,7 @@ components:
           type: boolean
         enabled_events:
           description: |
-            One of: `checkout.session.async_payment_failed`, `checkout.session.async_payment_succeeded`, `checkout.session.completed`, `checkout.session.expired`, `customer.created`, `customer.disabled`, `customer.restored`, `customer.updated`, `gateway.created`, `gateway.disabled`, `gateway.enabled`, `gateway.updated`, `import.processed`, `mandate.created`, `mandate.restored`, `mandate.revoked`, `payment.cancelled`, `payment.created`, `payment.retrying`, `payment.updated`, `payment_method.automatically_updated`, `payment_method.created`, `payment_method.updated`, `refund.approved`, `refund.created`, `refund.failed`, `subscription.automatically_paused`, `subscription.cancelled`, `subscription.created`, `subscription.finished`, `subscription.paused`, `subscription.resumed`, `subscription.updated`, `user.updated_available_brands`.
+            One of: `checkout.session.async_payment_failed`, `checkout.session.async_payment_succeeded`, `checkout.session.completed`, `checkout.session.expired`, `customer.created`, `customer.disabled`, `customer.restored`, `customer.updated`, `gateway.created`, `gateway.disabled`, `gateway.enabled`, `gateway.updated`, `import.processed`, `mandate.created`, `mandate.restored`, `mandate.revoked`, `mandate.updated`, `payment.cancelled`, `payment.created`, `payment.retrying`, `payment.updated`, `payment_method.automatically_updated`, `payment_method.created`, `payment_method.updated`, `refund.approved`, `refund.created`, `refund.failed`, `subscription.automatically_paused`, `subscription.cancelled`, `subscription.created`, `subscription.finished`, `subscription.paused`, `subscription.resumed`, `subscription.updated`, `user.updated_available_brands`.
           type: array
           items:
             type: string
@@ -30653,6 +31351,7 @@ components:
                 - mandate.created
                 - mandate.restored
                 - mandate.revoked
+                - mandate.updated
                 - payment.approved
                 - payment.cancelled
                 - payment.created
@@ -30717,7 +31416,7 @@ components:
               type: boolean
             enabled_events:
               description: |
-                One of: `checkout.session.async_payment_failed`, `checkout.session.async_payment_succeeded`, `checkout.session.completed`, `checkout.session.expired`, `customer.created`, `customer.disabled`, `customer.restored`, `customer.updated`, `gateway.created`, `gateway.disabled`, `gateway.enabled`, `gateway.updated`, `import.processed`, `mandate.created`, `mandate.restored`, `mandate.revoked`, `payment.cancelled`, `payment.created`, `payment.retrying`, `payment.updated`, `payment_method.automatically_updated`, `payment_method.created`, `payment_method.updated`, `refund.approved`, `refund.created`, `refund.failed`, `subscription.automatically_paused`, `subscription.cancelled`, `subscription.created`, `subscription.finished`, `subscription.paused`, `subscription.resumed`, `subscription.updated`, `user.updated_available_brands`.
+                One of: `checkout.session.async_payment_failed`, `checkout.session.async_payment_succeeded`, `checkout.session.completed`, `checkout.session.expired`, `customer.created`, `customer.disabled`, `customer.restored`, `customer.updated`, `gateway.created`, `gateway.disabled`, `gateway.enabled`, `gateway.updated`, `import.processed`, `mandate.created`, `mandate.restored`, `mandate.revoked`, `mandate.updated`, `payment.cancelled`, `payment.created`, `payment.retrying`, `payment.updated`, `payment_method.automatically_updated`, `payment_method.created`, `payment_method.updated`, `refund.approved`, `refund.created`, `refund.failed`, `subscription.automatically_paused`, `subscription.cancelled`, `subscription.created`, `subscription.finished`, `subscription.paused`, `subscription.resumed`, `subscription.updated`, `user.updated_available_brands`.
               type: array
               items:
                 type: string
@@ -32691,7 +33390,7 @@ components:
             - string
           example: SS167GrPwXyd90qQoK
         link_id:
-          description: "Identifier of the [Link](#tag/Links) this payment came from: the link whose checkout created it, or, for subscription charges, the link of the subscription (same value as the subscription's `link_id`). `null` for payments created directly via the API or the dashboard. For the first charge of a subscription created through a link, the `payment.created` event may carry `null`; retrieving the payment returns the value."
+          description: "Identifier of the [Link](#tag/Links) this payment came from: the link whose checkout created it, or, for subscription charges, the link of the subscription (same value as the subscription's `link_id`). `null` for payments created directly via the API or the dashboard."
           type:
             - 'null'
             - string
@@ -35036,6 +35735,7 @@ components:
             - mandate.created
             - mandate.restored
             - mandate.revoked
+            - mandate.updated
             - payment.approved
             - payment.cancelled
             - payment.created
@@ -36665,7 +37365,7 @@ components:
             - string
           example: SS167GrPwXyd90qQoK
         link_id:
-          description: "Identifier of the [Link](#tag/Links) this payment came from: the link whose checkout created it, or, for subscription charges, the link of the subscription (same value as the subscription's `link_id`). `null` for payments created directly via the API or the dashboard. For the first charge of a subscription created through a link, the `payment.created` event may carry `null`; retrieving the payment returns the value."
+          description: "Identifier of the [Link](#tag/Links) this payment came from: the link whose checkout created it, or, for subscription charges, the link of the subscription (same value as the subscription's `link_id`). `null` for payments created directly via the API or the dashboard."
           type:
             - 'null'
             - string
@@ -38933,7 +39633,7 @@ components:
           type: boolean
         enabled_events:
           description: |
-            One of: `checkout.session.async_payment_failed`, `checkout.session.async_payment_succeeded`, `checkout.session.completed`, `checkout.session.expired`, `customer.created`, `customer.disabled`, `customer.restored`, `customer.updated`, `gateway.created`, `gateway.disabled`, `gateway.enabled`, `gateway.updated`, `import.processed`, `mandate.created`, `mandate.restored`, `mandate.revoked`, `payment.cancelled`, `payment.created`, `payment.retrying`, `payment.updated`, `payment_method.automatically_updated`, `payment_method.created`, `payment_method.updated`, `refund.approved`, `refund.created`, `refund.failed`, `subscription.automatically_paused`, `subscription.cancelled`, `subscription.created`, `subscription.finished`, `subscription.paused`, `subscription.resumed`, `subscription.updated`, `user.updated_available_brands`.
+            One of: `checkout.session.async_payment_failed`, `checkout.session.async_payment_succeeded`, `checkout.session.completed`, `checkout.session.expired`, `customer.created`, `customer.disabled`, `customer.restored`, `customer.updated`, `gateway.created`, `gateway.disabled`, `gateway.enabled`, `gateway.updated`, `import.processed`, `mandate.created`, `mandate.restored`, `mandate.revoked`, `mandate.updated`, `payment.cancelled`, `payment.created`, `payment.retrying`, `payment.updated`, `payment_method.automatically_updated`, `payment_method.created`, `payment_method.updated`, `refund.approved`, `refund.created`, `refund.failed`, `subscription.automatically_paused`, `subscription.cancelled`, `subscription.created`, `subscription.finished`, `subscription.paused`, `subscription.resumed`, `subscription.updated`, `user.updated_available_brands`.
           type: array
           items:
             type: string
@@ -39133,6 +39833,7 @@ components:
                 - mandate.created
                 - mandate.restored
                 - mandate.revoked
+                - mandate.updated
                 - payment.approved
                 - payment.cancelled
                 - payment.created
@@ -39197,7 +39898,7 @@ components:
               type: boolean
             enabled_events:
               description: |
-                One of: `checkout.session.async_payment_failed`, `checkout.session.async_payment_succeeded`, `checkout.session.completed`, `checkout.session.expired`, `customer.created`, `customer.disabled`, `customer.restored`, `customer.updated`, `gateway.created`, `gateway.disabled`, `gateway.enabled`, `gateway.updated`, `import.processed`, `mandate.created`, `mandate.restored`, `mandate.revoked`, `payment.cancelled`, `payment.created`, `payment.retrying`, `payment.updated`, `payment_method.automatically_updated`, `payment_method.created`, `payment_method.updated`, `refund.approved`, `refund.created`, `refund.failed`, `subscription.automatically_paused`, `subscription.cancelled`, `subscription.created`, `subscription.finished`, `subscription.paused`, `subscription.resumed`, `subscription.updated`, `user.updated_available_brands`.
+                One of: `checkout.session.async_payment_failed`, `checkout.session.async_payment_succeeded`, `checkout.session.completed`, `checkout.session.expired`, `customer.created`, `customer.disabled`, `customer.restored`, `customer.updated`, `gateway.created`, `gateway.disabled`, `gateway.enabled`, `gateway.updated`, `import.processed`, `mandate.created`, `mandate.restored`, `mandate.revoked`, `mandate.updated`, `payment.cancelled`, `payment.created`, `payment.retrying`, `payment.updated`, `payment_method.automatically_updated`, `payment_method.created`, `payment_method.updated`, `refund.approved`, `refund.created`, `refund.failed`, `subscription.automatically_paused`, `subscription.cancelled`, `subscription.created`, `subscription.finished`, `subscription.paused`, `subscription.resumed`, `subscription.updated`, `user.updated_available_brands`.
               type: array
               items:
                 type: string
