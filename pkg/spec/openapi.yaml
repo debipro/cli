@@ -579,6 +579,20 @@ paths:
                           virtualpos:
                             type: boolean
                         title: Available payment methods
+                      active_payment_method_types:
+                        description: Payment method types currently active on this account. Soft-deleted payment methods are excluded.
+                        type: array
+                        items:
+                          type: string
+                          enum:
+                            - card
+                            - cbu
+                            - cvu
+                            - mercadopago
+                            - sepa_debit
+                            - transfer
+                            - virtualpos
+                        readOnly: true
                       supports_binary_mode:
                         type: boolean
                     title: Account
@@ -16527,6 +16541,47 @@ paths:
           required: false
           schema:
             type: string
+        - name: payment_method_type
+          in: query
+          description: Show only payments that used this payment method type. Historical payments whose payment method was soft-deleted are included.
+          required: false
+          schema:
+            type: string
+            enum:
+              - card
+              - cbu
+              - cvu
+              - mercadopago
+              - sepa_debit
+              - transfer
+              - virtualpos
+        - name: funding
+          in: query
+          description: Show only card payments with this funding. Requires `payment_method_type=card`.
+          required: false
+          schema:
+            type: string
+            enum:
+              - credit
+              - debit
+              - prepaid
+              - unknown
+        - name: network
+          in: query
+          description: Show only card payments from this network. Requires `payment_method_type=card`.
+          required: false
+          schema:
+            type: string
+            enum:
+              - amex
+              - diners
+              - discover
+              - favacard
+              - jcb
+              - mastercard
+              - naranja
+              - unknown
+              - visa
         - name: month
           in: query
           required: false
@@ -17595,6 +17650,28 @@ paths:
                     type: string
                     example: Unauthorized
                 title: Unauthorized
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/json:
+              schema:
+                description: Error de Validación
+                type: object
+                properties:
+                  message:
+                    type: string
+                  errors:
+                    type: object
+                    additionalProperties:
+                      type: array
+                      items:
+                        type: string
+                example:
+                  errors:
+                    email:
+                      - El email es inválido.
+                  message: The given data was invalid.
+                title: Validation Error
       tags:
         - Payments
     post:
@@ -29592,6 +29669,20 @@ components:
             virtualpos:
               type: boolean
           title: Available payment methods
+        active_payment_method_types:
+          description: Payment method types currently active on this account. Soft-deleted payment methods are excluded.
+          type: array
+          items:
+            type: string
+            enum:
+              - card
+              - cbu
+              - cvu
+              - mercadopago
+              - sepa_debit
+              - transfer
+              - virtualpos
+          readOnly: true
         supports_binary_mode:
           type: boolean
       additionalProperties: false
@@ -35133,6 +35224,20 @@ components:
             virtualpos:
               type: boolean
           title: Available payment methods
+        active_payment_method_types:
+          description: Payment method types currently active on this account. Soft-deleted payment methods are excluded.
+          type: array
+          items:
+            type: string
+            enum:
+              - card
+              - cbu
+              - cvu
+              - mercadopago
+              - sepa_debit
+              - transfer
+              - virtualpos
+          readOnly: true
         supports_binary_mode:
           type: boolean
       additionalProperties: false
