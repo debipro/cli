@@ -16555,7 +16555,7 @@ paths:
               - sepa_debit
               - transfer
               - virtualpos
-        - name: funding
+        - name: payment_method_funding
           in: query
           description: Show only card payments with this funding. Requires `payment_method_type=card`.
           required: false
@@ -16566,7 +16566,7 @@ paths:
               - debit
               - prepaid
               - unknown
-        - name: network
+        - name: payment_method_network
           in: query
           description: Show only card payments from this network. Requires `payment_method_type=card`.
           required: false
