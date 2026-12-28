@@ -10823,6 +10823,47 @@ paths:
           schema:
             type: string
           example: LKLj0JV8xzdMoRk549
+        - name: payment_method_type
+          in: query
+          description: Show only mandates that used this payment method type. Historical mandates whose payment method was soft-deleted are included.
+          required: false
+          schema:
+            type: string
+            enum:
+              - card
+              - cbu
+              - cvu
+              - mercadopago
+              - sepa_debit
+              - transfer
+              - virtualpos
+        - name: payment_method_funding
+          in: query
+          description: Show only card mandates with this funding. Requires `payment_method_type=card`.
+          required: false
+          schema:
+            type: string
+            enum:
+              - credit
+              - debit
+              - prepaid
+              - unknown
+        - name: payment_method_network
+          in: query
+          description: Show only card mandates from this network. Requires `payment_method_type=card`.
+          required: false
+          schema:
+            type: string
+            enum:
+              - amex
+              - diners
+              - discover
+              - favacard
+              - jcb
+              - mastercard
+              - naranja
+              - unknown
+              - visa
         - name: created_at
           in: query
           description: A filter on the list, based on the object `created_at` field. The value can be a string with an integer Unix timestamp, or it can be a dictionary with a number of different query options.
@@ -23501,6 +23542,47 @@ paths:
           schema:
             type: string
           example: LKLj0JV8xzdMoRk549
+        - name: payment_method_type
+          in: query
+          description: Show only subscriptions that used this payment method type. Historical subscriptions whose payment method was soft-deleted are included.
+          required: false
+          schema:
+            type: string
+            enum:
+              - card
+              - cbu
+              - cvu
+              - mercadopago
+              - sepa_debit
+              - transfer
+              - virtualpos
+        - name: payment_method_funding
+          in: query
+          description: Show only card subscriptions with this funding. Requires `payment_method_type=card`.
+          required: false
+          schema:
+            type: string
+            enum:
+              - credit
+              - debit
+              - prepaid
+              - unknown
+        - name: payment_method_network
+          in: query
+          description: Show only card subscriptions from this network. Requires `payment_method_type=card`.
+          required: false
+          schema:
+            type: string
+            enum:
+              - amex
+              - diners
+              - discover
+              - favacard
+              - jcb
+              - mastercard
+              - naranja
+              - unknown
+              - visa
         - name: statuses
           in: query
           required: false
