@@ -4997,7 +4997,7 @@ paths:
                               enum:
                                 - webhook
                             url:
-                              description: The URL of the webhook endpoint.
+                              description: The URL of the webhook endpoint. Must be a public HTTP or HTTPS address.
                               type: string
                               example: https://debi.pro/webhook/200
                               maxLength: 5000
@@ -5077,6 +5077,7 @@ paths:
                                   - object
                                 additionalProperties: true
                               response:
+                                description: Raw HTTP response from the webhook endpoint. Null when the destination is not a public address.
                                 type:
                                   - 'null'
                                   - object
@@ -28128,7 +28129,7 @@ paths:
                           enum:
                             - webhook
                         url:
-                          description: The URL of the webhook endpoint.
+                          description: The URL of the webhook endpoint. Must be a public HTTP or HTTPS address.
                           type: string
                           example: https://debi.pro/webhook/200
                           maxLength: 5000
@@ -28336,7 +28337,7 @@ paths:
                       - boolean
                   properties: {}
                 url:
-                  description: The URL of the webhook endpoint.
+                  description: The URL of the webhook endpoint. Must be a public HTTP or HTTPS address. Private, loopback, and link-local destinations are rejected.
                   type: string
               additionalProperties: false
               required:
@@ -28379,7 +28380,7 @@ paths:
                         enum:
                           - webhook
                       url:
-                        description: The URL of the webhook endpoint.
+                        description: The URL of the webhook endpoint. Must be a public HTTP or HTTPS address.
                         type: string
                         example: https://debi.pro/webhook/200
                         maxLength: 5000
@@ -28501,7 +28502,7 @@ paths:
                         enum:
                           - webhook
                       url:
-                        description: The URL of the webhook endpoint.
+                        description: The URL of the webhook endpoint. Must be a public HTTP or HTTPS address.
                         type: string
                         example: https://debi.pro/webhook/200
                         maxLength: 5000
@@ -28580,6 +28581,7 @@ paths:
               type: object
               properties:
                 url:
+                  description: The URL of the webhook endpoint. Must be a public HTTP or HTTPS address. Private, loopback, and link-local destinations are rejected.
                   type: string
                 enabled:
                   type: boolean
@@ -28629,7 +28631,7 @@ paths:
                         enum:
                           - webhook
                       url:
-                        description: The URL of the webhook endpoint.
+                        description: The URL of the webhook endpoint. Must be a public HTTP or HTTPS address.
                         type: string
                         example: https://debi.pro/webhook/200
                         maxLength: 5000
@@ -28968,7 +28970,7 @@ paths:
                               enum:
                                 - webhook
                             url:
-                              description: The URL of the webhook endpoint.
+                              description: The URL of the webhook endpoint. Must be a public HTTP or HTTPS address.
                               type: string
                               example: https://debi.pro/webhook/200
                               maxLength: 5000
@@ -29048,6 +29050,7 @@ paths:
                                   - object
                                 additionalProperties: true
                               response:
+                                description: Raw HTTP response from the webhook endpoint. Null when the destination is not a public address.
                                 type:
                                   - 'null'
                                   - object
@@ -29350,7 +29353,7 @@ paths:
                             enum:
                               - webhook
                           url:
-                            description: The URL of the webhook endpoint.
+                            description: The URL of the webhook endpoint. Must be a public HTTP or HTTPS address.
                             type: string
                             example: https://debi.pro/webhook/200
                             maxLength: 5000
@@ -29430,6 +29433,7 @@ paths:
                                 - object
                               additionalProperties: true
                             response:
+                              description: Raw HTTP response from the webhook endpoint. Null when the destination is not a public address.
                               type:
                                 - 'null'
                                 - object
@@ -31315,7 +31319,7 @@ components:
           enum:
             - webhook
         url:
-          description: The URL of the webhook endpoint.
+          description: The URL of the webhook endpoint. Must be a public HTTP or HTTPS address.
           type: string
           example: https://debi.pro/webhook/200
           maxLength: 5000
@@ -31390,6 +31394,7 @@ components:
             - object
           additionalProperties: true
         response:
+          description: Raw HTTP response from the webhook endpoint. Null when the destination is not a public address.
           type:
             - 'null'
             - object
@@ -31580,7 +31585,7 @@ components:
               enum:
                 - webhook
             url:
-              description: The URL of the webhook endpoint.
+              description: The URL of the webhook endpoint. Must be a public HTTP or HTTPS address.
               type: string
               example: https://debi.pro/webhook/200
               maxLength: 5000
@@ -31660,6 +31665,7 @@ components:
                   - object
                 additionalProperties: true
               response:
+                description: Raw HTTP response from the webhook endpoint. Null when the destination is not a public address.
                 type:
                   - 'null'
                   - object
@@ -39811,7 +39817,7 @@ components:
           enum:
             - webhook
         url:
-          description: The URL of the webhook endpoint.
+          description: The URL of the webhook endpoint. Must be a public HTTP or HTTPS address.
           type: string
           example: https://debi.pro/webhook/200
           maxLength: 5000
@@ -39886,6 +39892,7 @@ components:
             - object
           additionalProperties: true
         response:
+          description: Raw HTTP response from the webhook endpoint. Null when the destination is not a public address.
           type:
             - 'null'
             - object
@@ -40076,7 +40083,7 @@ components:
               enum:
                 - webhook
             url:
-              description: The URL of the webhook endpoint.
+              description: The URL of the webhook endpoint. Must be a public HTTP or HTTPS address.
               type: string
               example: https://debi.pro/webhook/200
               maxLength: 5000
@@ -40156,6 +40163,7 @@ components:
                   - object
                 additionalProperties: true
               response:
+                description: Raw HTTP response from the webhook endpoint. Null when the destination is not a public address.
                 type:
                   - 'null'
                   - object
