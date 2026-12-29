@@ -6842,7 +6842,7 @@ paths:
                   additionalProperties: true
                   properties:
                     import_id:
-                      description: Answers this presentation file. An `emulated_gateway_response` requires it, and always emits the next window in that import's chain — the outcomes Debi settled since the last file, up to the previous midnight — so the same import can be asked for repeatedly without reporting a payment twice.
+                      description: Answers this presentation file. An `emulated_gateway_response` requires it, and always emits the next window in that import's chain — the outcomes Debi settled since the last file, before the time of the request minus five minutes — so the same import can be asked for repeatedly without reporting a payment twice.
                       type: string
                     link_id:
                       description: For `payments_monthly`, `mandates`, and `subscriptions`, export only what was created through this [Link](#tag/Links). Payments include the charges of subscriptions created through it. An ID that is not a Link of your account exports no rows.
