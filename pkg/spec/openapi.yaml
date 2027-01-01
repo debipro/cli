@@ -5126,6 +5126,8 @@ paths:
                     type: string
                     example: Unauthorized
                 title: Unauthorized
+        '403':
+          description: Temporarily available only in the dashboard. API credentials receive HTTP 403. A fresh second factor is required.
         '404':
           description: Resource not found
           content:
@@ -6769,6 +6771,8 @@ paths:
                         type: string
                         example: Unauthorized
                     title: Unauthorized
+        '403':
+          description: Temporarily available only in the dashboard. API credentials receive HTTP 403.
       tags:
         - Exports
     post:
@@ -6959,6 +6963,8 @@ paths:
                       - livemode
                       - created_at
                       - updated_at
+        '403':
+          description: Temporarily available only in the dashboard. API credentials receive HTTP 403.
         '422':
           description: Validation error
           content:
@@ -7096,6 +7102,8 @@ paths:
                       - livemode
                       - created_at
                       - updated_at
+        '403':
+          description: Temporarily available only in the dashboard. API credentials receive HTTP 403.
         '404':
           description: Not found
           content:
@@ -7420,6 +7428,8 @@ paths:
                     type: string
                     example: Unauthorized
                 title: Unauthorized
+        '403':
+          description: Temporarily available only in the dashboard. API credentials receive HTTP 403.
       tags:
         - Imports
     post:
@@ -7650,6 +7660,8 @@ paths:
                     type: string
                     example: Unauthorized
                 title: Unauthorized
+        '403':
+          description: Temporarily available only in the dashboard. API credentials receive HTTP 403.
         '422':
           description: Unprocessable Entity
           content:
@@ -7814,6 +7826,8 @@ paths:
                     type: string
                     example: Unauthorized
                 title: Unauthorized
+        '403':
+          description: Temporarily available only in the dashboard. API credentials receive HTTP 403.
         '404':
           description: Resource not found
           content:
@@ -7980,6 +7994,8 @@ paths:
                     type: string
                     example: Unauthorized
                 title: Unauthorized
+        '403':
+          description: Temporarily available only in the dashboard. API credentials receive HTTP 403.
         '404':
           description: Resource not found
           content:
@@ -8155,6 +8171,8 @@ paths:
                     type: string
                     example: Unauthorized
                 title: Unauthorized
+        '403':
+          description: Temporarily available only in the dashboard. API credentials receive HTTP 403.
         '404':
           description: Resource not found
           content:
@@ -8407,6 +8425,8 @@ paths:
                     type: string
                     example: Unauthorized
                 title: Unauthorized
+        '403':
+          description: Temporarily available only in the dashboard. API credentials receive HTTP 403.
       tags:
         - Imports
   /v1/links:
@@ -28439,6 +28459,8 @@ paths:
                         type: string
                         example: Unauthorized
                     title: Unauthorized
+        '403':
+          description: Temporarily available only in the dashboard. API credentials receive HTTP 403. A fresh second factor is required.
         '422':
           description: Unprocessable Entity
           content:
@@ -28688,6 +28710,8 @@ paths:
                     type: string
                     example: Unauthorized
                 title: Unauthorized
+        '403':
+          description: Temporarily available only in the dashboard. API credentials receive HTTP 403. A fresh second factor is required.
         '422':
           description: Unprocessable Entity
           content:
@@ -29481,6 +29505,8 @@ paths:
                     type: string
                     example: Unauthorized
                 title: Unauthorized
+        '403':
+          description: Temporarily available only in the dashboard. API credentials receive HTTP 403. A fresh second factor is required.
         '404':
           description: Resource not found
           content:
